@@ -1,6 +1,10 @@
 # 🐱 Cartner
 
-[![Download Cartner](https://img.shields.io/badge/Download-Latest%20Release-ff6b9d?style=for-the-badge&logo=github)](https://github.com/MenasriaMahdi/Cartner/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20(.exe)-ff6b9d?style=for-the-badge&logo=windows)](https://github.com/MenasriaMahdi/Cartner/releases/latest/download/Cartner_0.1.0_x64-setup.exe)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS%20(.dmg)-2a211c?style=for-the-badge&logo=apple)](https://github.com/MenasriaMahdi/Cartner/releases/latest/download/Cartner_0.1.0_universal.dmg)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux%20(.AppImage)-6e5f56?style=for-the-badge&logo=linux)](https://github.com/MenasriaMahdi/Cartner/releases/latest/download/Cartner_0.1.0_amd64.AppImage)
+
+Or visit the **[1-Click Download Page](https://menasriamahdi.github.io/Cartner/)** (auto-detects your OS) · [All Releases](https://github.com/MenasriaMahdi/Cartner/releases/latest)
 
 A tiny desktop cat that lives on your screen, nags you to drink water, and keeps
 your little to-dos honest. Built with Tauri 2 — no Electron, no runtime to
