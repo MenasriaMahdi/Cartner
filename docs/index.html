@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartner — A tiny desktop cat companion</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --card: #ffffff;
+      --text: #2a211c;
+      --muted: #6e5f56;
+      --accent: #ff6b9d;
+      --accent-hover: #f25288;
+      --border: #f0e2d8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fff0e6 0%, var(--bg) 60%);
+      color: var(--text);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(42, 33, 28, 0.08);
+    }
+
+    .emoji {
+      font-size: 56px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .meta {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .links {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="emoji">🐱</div>
+    <h1>Cartner</h1>
+    <p>
+      A tiny desktop cat that lives on your screen, nags you to drink water,
+      and keeps your little to-dos honest. Lightweight Tauri app — no accounts, no network.
+    </p>
+
+    <a id="download-btn" class="download-btn" href="https://github.com/MenasriaMahdi/Cartner/releases/latest">
+      Download Latest Release
+    </a>
+    <div id="download-meta" class="meta">Checking latest release...</div>
+
+    <div class="links">
+      <a href="https://github.com/MenasriaMahdi/Cartner/releases">All releases</a>
+      <a href="https://github.com/MenasriaMahdi/Cartner">View on GitHub</a>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      const btn = document.getElementById('download-btn');
+      const meta = document.getElementById('download-meta');
+      const fallbackUrl = 'https://github.com/MenasriaMahdi/Cartner/releases/latest';
+
+      const ua = navigator.userAgent.toLowerCase();
+      const os = ua.includes('win')
+        ? 'windows'
+        : ua.includes('mac')
+        ? 'macos'
+        : ua.includes('linux')
+        ? 'linux'
+        : 'unknown';
+
+      const osLabel = {
+        windows: 'Windows',
+        macos: 'macOS',
+        linux: 'Linux',
+        unknown: 'your OS',
+      }[os];
+
+      try {
+        const res = await fetch('https://api.github.com/repos/MenasriaMahdi/Cartner/releases/latest');
+        if (!res.ok) throw new Error('No release yet');
+        const release = await res.json();
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+
+        const matchAsset = () => {
+          if (os === 'windows') {
+            return assets.find((a) => a.name.endsWith('-setup.exe'))
+              || assets.find((a) => a.name.endsWith('.msi'))
+              || assets.find((a) => a.name.endsWith('.exe'));
+          }
+          if (os === 'macos') {
+            return assets.find((a) => a.name.endsWith('.dmg'));
+          }
+          if (os === 'linux') {
+            return assets.find((a) => a.name.endsWith('.AppImage'))
+              || assets.find((a) => a.name.endsWith('.deb'));
+          }
+          return null;
+        };
+
+        const asset = matchAsset();
+        if (asset) {
+          btn.href = asset.browser_download_url;
+          btn.textContent = `Download for ${osLabel}`;
+          const sizeMb = (asset.size / (1024 * 1024)).toFixed(1);
+          meta.textContent = `${release.tag_name} · ${asset.name} (${sizeMb} MB)`;
+        } else {
+          btn.href = release.html_url || fallbackUrl;
+          btn.textContent = `Download ${release.tag_name}`;
+          meta.textContent = 'Choose your installer on the GitHub Release page';
+        }
+      } catch {
+        btn.href = fallbackUrl;
+        meta.textContent = 'Opens the latest GitHub Release';
+      }
+    })();
+  </script>
+</body>
+</html>

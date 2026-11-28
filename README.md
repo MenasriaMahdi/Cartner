@@ -1,8 +1,10 @@
 # 🐱 Cartner
 
+[![Download Cartner](https://img.shields.io/badge/Download-Latest%20Release-ff6b9d?style=for-the-badge&logo=github)](https://github.com/MenasriaMahdi/Cartner/releases/latest)
+
 A tiny desktop cat that lives on your screen, nags you to drink water, and keeps
-your little to-dos honest. Built for Windows with Tauri 2 — no Electron, no
-runtime to install, ~7 MB binary, ~0% idle CPU.
+your little to-dos honest. Built with Tauri 2 — no Electron, no runtime to
+install, ~7 MB binary, ~0% idle CPU.
 
 ## What Cartner does
 
@@ -22,12 +24,14 @@ runtime to install, ~7 MB binary, ~0% idle CPU.
 
 Everything (settings, tasks, mood) is stored locally. No accounts, no network.
 
-## Run a test build
+## Download & install
 
-1. Download `Cartner-<version>-windows-x64.zip` from
-   [Releases](../../releases) and extract it.
-2. Double-click `cartner.exe`. That's it — Windows 10/11 ships the WebView2
-   runtime it needs.
+1. Click **[Download Latest Release](https://github.com/MenasriaMahdi/Cartner/releases/latest)** (or grab an installer from [Releases](../../releases)):
+   - **Windows**: `Cartner_<version>_x64-setup.exe` (or `.msi`) — Windows 10/11 already ships the WebView2 runtime it needs.
+   - **macOS**: `Cartner_<version>_universal.dmg`
+   - **Linux**: `.AppImage` or `.deb`
+2. Run the installer and launch **Cartner**.
+   > **Note:** Because the app is not code-signed yet, Windows SmartScreen may show *"Windows protected your PC"* — click **More info → Run anyway**. On macOS, right-click the app and choose **Open** the first time.
 3. Right-click the cat to get the menu; Settings is where the reminders live.
 
 Found something odd? [Open an issue](../../issues) — include what you clicked
